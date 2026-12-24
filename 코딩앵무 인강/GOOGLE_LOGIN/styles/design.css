@@ -1,0 +1,31 @@
+#login {background:aqua;width:600px; margin:0 auto;}
+#login h1, #login h2 {text-align:center;}
+#login h1 {margin-top:50px;}
+#login h1:nth-child(2) {margin-top:20px; font-size: 1.2rem; font-weight:700;}
+#login h1 img {width:100px;}
+#login h2 {margin:20px 0;}
+#login #login_frm {background:lime}
+#login #login_frm fieldset {}
+#login #login_frm fieldset ul {}
+#login #login_frm fieldset ul li {}
+#login #login_frm fieldset ul li input[name=user_id] {
+    border:1px solid #aaa; width:100%;
+    padding:15px 10px;
+    border-radius:5px; margin-botton:10px;
+}
+#login #login_frm fieldset ul li:nth-child(2){margin-bottom:50px;}
+#login #login_frm fieldset ul li {line-height:1.5;}
+#login #login_frm fieldset ul li a {
+    color:#1a73e8;
+
+}
+#login #login_frm fieldset .bottom {}
+#login #login_frm fieldset .bottom .join {}
+#login #login_frm fieldset .bottom #next_btn {}
+#login footer {background:yellow;}
+#login footer #lang_select {}
+#login footer #lang_select option {}
+#login footer .right a {}
+
+
+
