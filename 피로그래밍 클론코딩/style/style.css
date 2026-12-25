@@ -1,0 +1,35 @@
+/* ===== 기본 ===== */
+body {
+    background: #000;
+    color: #fff;
+}
+a { color: #fff; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== 헤더 ===== */
+.header { padding: 20px 0; }
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { color: #40c057; font-size: 1.5rem; font-weight: 700; }
+.menu { display: flex; gap: 20px; }
+.menu a:hover, .menu a.selected { color: #40c057; }
+
+/* ===== 25기 제목 ===== */
+.generation {
+    position: relative;
+    text-align: center;
+    margin: 30px 0;
+}
+.generation h2 { font-size: 1.3rem; }
+.generation a { position: absolute; right: 0; top: 0; }
+
+/* ===== 포트폴리오 박스 ===== */
+.project-list { display: flex; flex-direction: column; gap: 15px; }
