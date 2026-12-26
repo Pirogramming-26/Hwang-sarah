@@ -1,0 +1,167 @@
+/* ===== 기본 ===== */
+body {
+    background: #000;
+    color: #fff;
+}
+a { color: #fff; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== 헤더 ===== */
+.header { padding: 20px 0; }
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { color: #40c057; font-size: 1.5rem; font-weight: 700; }
+.menu { display: flex; gap: 20px; }
+.menu a:hover, .menu a.selected { color: #40c057; }
+
+/* ===== 25기 제목 ===== */
+.generation {
+    position: relative;
+    text-align: center;
+    margin: 30px 0;
+}
+.generation h2 { font-size: 1.3rem; }
+.generation a { position: absolute; right: 0; top: 0; }
+
+/* ===== 포트폴리오 박스 ===== */
+.project-list { display: flex; flex-direction: column; gap: 15px; }
+
+.project-card {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    background: #333;
+    border-radius: 10px;
+    padding: 15px;
+    transition: transform 0.3s;
+}
+.project-card:hover { transform: translateY(-2px); }
+
+.project-pic {
+    flex-shrink: 0;
+    width: 150px; height: 120px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+}
+.project-pic img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.project-card:hover .project-pic img { transform: scale(1.1); }
+
+.project-content h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+.project-content p { color: #ccc; margin-bottom: 12px; line-height: 1.4; }
+
+/* 팀원 이름표 */
+.team { display: flex; flex-wrap: wrap; gap: 6px; }
+.team li {
+    background: #999;
+    color: #000;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+.team li.leader { background: #1c88c7; color: #fff; }
+
+/* 햄버거 (실제 사이트 값) */
+.hamburger {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 20px; height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.hamburger span {
+    display: block;
+    width: 20px; height: 2px;
+    background: rgba(236, 236, 236, 0.467);
+    transition: 0.3s;
+}
+.project-card:hover .hamburger span:nth-child(1),
+.interview-card:hover .hamburger span:nth-child(1) {
+    width: 10px;
+    margin-right: 10px;   /* 윗줄: 왼쪽 절반 */
+}
+.project-card:hover .hamburger span:nth-child(3),
+.interview-card:hover .hamburger span:nth-child(3) {
+    width: 10px;
+    margin-left: 10px;    /* 아랫줄: 오른쪽 절반 */
+}
+
+/* ===== 인터뷰 카드 목록 ===== */
+.interview-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.interview-card {
+    position: relative;
+    background: #333;
+    border-radius: 10px;
+    padding: 16px;
+    transition: transform 0.3s;
+}
+.interview-card:hover { transform: translateY(-2px); }   /* ① 2px 올라가기 */
+
+.interview-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.interview-pic {
+    flex-shrink: 0;
+    width: 60px; height: 60px;
+    border-radius: 50%;          /* 동그란 프로필 */
+    overflow: hidden;
+    background: #fff;
+}
+.interview-pic img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.interview-card:hover .interview-pic img { transform: scale(1.1); }   /* ③ 사진 확대 */
+
+.interview-info h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #fff;
+}
+.badge.major { background: #1c88c7; }       /* 전공자: 파랑 */
+.badge.non-major { background: #d9480f; }   /* 비전공자: 주황빨강 */
+
+.interview-intro { font-size: 0.95rem; line-height: 1.4; }
+
+/* ===== 푸터 ===== */
+.footer { margin-top: 80px; padding: 40px 0; color: #aaa; }
+.footer a { color: #aaa; }
+.footer-top { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.footer-icons { display: flex; gap: 15px; }
+.footer hr { border: 0; border-top: 1px solid #555; margin: 15px 0; }
+
+/* ===== 반응형 ===== */
+@media (max-width: 1000px) {
+    .interview-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .header-inner { flex-direction: column; gap: 10px; }
+    .menu { flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .project-card { flex-direction: column; }
+    .project-pic { width: 100%; }
+    .interview-list { grid-template-columns: 1fr; }
+}
