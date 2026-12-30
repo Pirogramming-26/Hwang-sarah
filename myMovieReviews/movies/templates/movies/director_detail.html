@@ -1,0 +1,16 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<h2>{{ director.name }} 감독</h2>
+
+<h3>영화 목록</h3>
+<ul>
+    {% for review in reviews %}
+        <li>
+            <a href="{% url 'movies:review_detail' review.pk %}">{{ review.title }}</a> ({{ review.release_year }})
+        </li>
+    {% empty %}
+        <li>등록된 영화가 없습니다.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
