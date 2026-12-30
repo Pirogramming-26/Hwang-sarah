@@ -5,8 +5,12 @@ from .models import Director, Review
 def review_list(request):
     sort = request.GET.get('sort', '')
     genre = request.GET.get('genre', '')
+    q = request.GET.get('q', '')
 
     reviews = Review.objects.all()
+
+    if q:
+        reviews = reviews.filter(title__contains=q)
 
     if genre:
         reviews = reviews.filter(genre=genre)
@@ -23,9 +27,9 @@ def review_list(request):
         'genres': Review.GENRE_CHOICES,
         'sort': sort,
         'genre': genre,
+        'q': q,
     }
     return render(request, 'movies/review_list.html', context)
-
 
 def review_detail(request, pk):
     review = get_object_or_404(Review, pk=pk)
