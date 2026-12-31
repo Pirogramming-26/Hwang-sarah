@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if idea %}아이디어 수정{% else %}아이디어 등록{% endif %}</h2>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">저장</button>
+  <a class="btn btn-gray" href="{% if idea %}{% url 'idea_detail' idea.pk %}{% else %}{% url 'idea_list' %}{% endif %}">취소</a>
+</form>
+{% endblock %}

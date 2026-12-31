@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ devtool.name }}</h2>
+<p><b>종류:</b> {{ devtool.kind }}</p>
+<p><b>설명:</b></p>
+<p>{{ devtool.content|linebreaksbr }}</p>
+
+<h3>이 개발툴을 사용하는 아이디어</h3>
+<ul>
+  {% for idea in ideas %}
+  <li><a href="{% url 'idea_detail' idea.pk %}">{{ idea.title }}</a></li>
+  {% empty %}
+  <li>아직 이 개발툴을 사용하는 아이디어가 없습니다.</li>
+  {% endfor %}
+</ul>
+
+<form action="{% url 'devtool_delete' devtool.pk %}" method="post" style="display:inline;" onsubmit="return confirm('정말 삭제할까요? 이 개발툴을 쓰는 아이디어도 함께 삭제됩니다.')">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-red">삭제</button>
+</form>
+<a class="btn" href="{% url 'devtool_update' devtool.pk %}">수정</a>
+<a class="btn btn-gray" href="{% url 'devtool_list' %}">목록</a>
+{% endblock %}

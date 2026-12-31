@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if devtool %}개발툴 수정{% else %}개발툴 등록{% endif %}</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">저장</button>
+  <a class="btn btn-gray" href="{% if devtool %}{% url 'devtool_detail' devtool.pk %}{% else %}{% url 'devtool_list' %}{% endif %}">취소</a>
+</form>
+{% endblock %}
